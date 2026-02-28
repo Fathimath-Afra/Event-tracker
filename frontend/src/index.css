@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+    --color-brand-blue: #3b82f6;
+    --color-brand-purple: #8b5cf6;
+    --color-dark-bg: #030303;
+}
+
+@layer base {
+    body {
+        @apply bg-dark-bg text-neutral-100 antialiased;
+        font-feature-settings: "ss01", "ss02", "cv01", "cv02";
+    }
+}
+
+@layer utilities {
+    .animate-mesh {
+        background: radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.15) 0, transparent 50%),
+            radial-gradient(at 50% 0%, rgba(139, 92, 246, 0.15) 0, transparent 50%),
+            radial-gradient(at 100% 0%, rgba(59, 130, 246, 0.15) 0, transparent 50%);
+        background-size: 200% 200%;
+        animation: mesh 20s ease infinite;
+    }
+
+    .glass {
+        @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0, 0, 0, 0.37)];
+    }
+
+    .text-glow {
+        text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+    }
+}
+
+@keyframes mesh {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+@keyframes pulse-slow {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.1;
+        transform: scale(1.1);
+    }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 8s ease-in-out infinite;
+}
